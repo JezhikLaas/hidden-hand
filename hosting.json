@@ -1,0 +1,41 @@
+{
+  "id": "hidden-hand",
+  "summary": {
+    "de": "Lässt die Spielleitung Würfelergebnisse unauffällig festlegen, zum Beispiel für den abgesprochenen großen Abgang eines Helden. Versteht auch die Würfel von Daggerheart und Call of Cthulhu 7e.",
+    "en": "Lets the GM quietly decide dice results, for example for a hero's grand exit agreed on beforehand. Also understands the dice of Daggerheart and Call of Cthulhu 7e."
+  },
+  "requirements": {
+    "de": "Foundry 14",
+    "en": "Foundry 14"
+  },
+  "note": {
+    "de": "Setz Hidden Hand nur mit Wissen und Einverständnis der betroffenen Spieler ein.",
+    "en": "Only use Hidden Hand with the knowledge and consent of the players concerned."
+  },
+  "announcements": [
+    {
+      "id": "hidden-hand-0.1.0",
+      "date": "2026-11-18",
+      "title": {
+        "de": "Neu: Hidden Hand",
+        "en": "New: Hidden Hand"
+      },
+      "text": {
+        "de": "Die Spielleitung sieht jeden Wurf zuerst und kann ihn ändern. Bitte nur mit Einverständnis der betroffenen Spieler einsetzen.",
+        "en": "The GM sees every roll first and can change it. Please use it only with the consent of the players concerned."
+      }
+    },
+    {
+      "id": "hidden-hand-1.0.0",
+      "date": "2026-12-31",
+      "title": {
+        "de": "Hidden Hand 1.0: Call of Cthulhu",
+        "en": "Hidden Hand 1.0: Call of Cthulhu"
+      },
+      "text": {
+        "de": "Hidden Hand erkennt jetzt die Zehnerwürfel von Call of Cthulhu 7e und zeigt das W100-Ergebnis im Dialog.",
+        "en": "Hidden Hand now recognises the tens dice of Call of Cthulhu 7e and shows the percentile result in the dialog."
+      }
+    }
+  ]
+}
