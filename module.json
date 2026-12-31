@@ -18,6 +18,7 @@
     "scripts/main.mjs"
   ],
   "styles": [
+    "styles/domla.css",
     "styles/hidden-hand.css"
   ],
   "languages": [

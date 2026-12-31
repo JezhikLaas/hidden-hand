@@ -52,6 +52,11 @@ Requirements (agreed with the maintainer, Nov 2026):
   Checked against the CoC7 9.2 sources; **not yet tried in a real world**.
 - **Pure logic is separate** (`fudge/dice-math.mjs`) and unit tested.
 
+### Look
+
+Shared Domla corporate identity: `styles/domla.css` is the same file in every Domla module (do not edit it
+here), windows carry the class `domla`, colours come from `--domla-*`. Hope/Fear keep their own colours.
+
 ### Do not
 
 - Do not use core manual fulfillment / `core.diceConfiguration` – it leaves the `method` marker.
@@ -103,7 +108,8 @@ scripts/
     stealth-resolver.mjs        StealthResolver + ResolverPatch
   apps/
     fudge-dialog.mjs            FudgeDialog: the GM's dialog
-lang/ styles/ templates/        en/de, hidden-hand.css, fudge-dialog.hbs
+lang/ styles/ templates/        en/de, domla.css + hidden-hand.css, fudge-dialog.hbs
+assets/fonts/                   Domla Cinzel (OFL)
 tests/                          node:test unit tests for pure logic
 ```
 
@@ -126,7 +132,7 @@ tests/                          node:test unit tests for pure logic
 
 ## Release
 
-- `.github/workflows/release.yaml` (identical to the other modules): tag `vX.Y.Z` → tests, version/URLs
+- `.github/workflows/release.yaml` (identical to the other modules; the zip line also needs `assets`): tag `vX.Y.Z` → tests, version/URLs
   into `module.json`, GitHub release with `module.json` + `module.zip`. Keep `module.json` URLs empty.
 - Update `CHANGELOG.md` with every user-visible change.
 

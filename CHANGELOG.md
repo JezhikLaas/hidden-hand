@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- The GM dialog uses the shared Domla look (light and dark), like the other Domla modules.
+
 ## 1.0.0 – 2026-11-18
 - Call of Cthulhu 7th edition (system `CoC7`): tens dice are labelled and show their value (00 to 90); the
   dialog previews the percentile result, for bonus and penalty dice both readings.

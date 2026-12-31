@@ -1,4 +1,4 @@
-/* Hidden Hand – GM dialog. */
+/* Hidden Hand – GM dialog. Theme colours come from domla.css (--domla-*). */
 
 .hidden-hand-dialog .window-content {
   padding: 0.5rem 0.75rem;
@@ -11,6 +11,8 @@
 }
 
 .hidden-hand__header {
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--domla-line);
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -18,7 +20,9 @@
 }
 
 .hidden-hand__user {
-  font-weight: bold;
+  font-family: var(--domla-font);
+  font-weight: 700;
+  color: var(--domla-heading);
   border-left: 4px solid var(--hidden-hand-user-color, currentColor);
   padding-left: 0.375rem;
 }
@@ -30,7 +34,11 @@
 .hidden-hand__formula {
   flex-basis: 100%;
   font-size: var(--font-size-12, 12px);
-  opacity: 0.75;
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--domla-line);
+  border-radius: 4px;
+  background: var(--domla-surface);
+  color: inherit;
 }
 
 .hidden-hand__term {
@@ -38,11 +46,12 @@
   padding: 0.25rem 0.5rem 0.5rem;
 }
 
-.hidden-hand__term[data-kind="hope"] legend { color: #d9a400; }
-.hidden-hand__term[data-kind="fear"] legend { color: #8a5cd6; }
+.domla.application .window-content .hidden-hand__term[data-kind="hope"] legend { color: #b88600; }
+.domla.application .window-content .hidden-hand__term[data-kind="fear"] legend { color: #8a5cd6; }
 
 .hidden-hand__expression,
 .hidden-hand__flavor {
+  font-family: var(--font-body, sans-serif);
   font-weight: normal;
   opacity: 0.7;
   font-size: var(--font-size-12, 12px);
@@ -69,7 +78,8 @@
 }
 
 .hidden-hand__die input.changed {
-  outline: 2px solid var(--color-warm-2, #c9593f);
+  outline: 2px solid var(--domla-warn);
+  border-color: var(--domla-warn);
 }
 
 .hidden-hand__natural {
@@ -95,12 +105,19 @@
 }
 
 .hidden-hand__preview {
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--domla-line);
+  border-radius: 6px;
+  background: var(--domla-surface);
+  font-family: var(--domla-font);
+  font-weight: 600;
+  color: var(--domla-heading);
   display: flex;
   justify-content: space-between;
   align-items: baseline;
 }
 
-.hidden-hand__duality[data-outcome="hope"] { color: #d9a400; }
+.hidden-hand__duality[data-outcome="hope"] { color: #b88600; }
 .hidden-hand__duality[data-outcome="fear"] { color: #8a5cd6; }
 .hidden-hand__duality[data-outcome="critical"] { color: #3fa34d; }
 

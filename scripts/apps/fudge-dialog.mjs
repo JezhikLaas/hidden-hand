@@ -37,7 +37,7 @@ export class FudgeDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: `${MODULE_ID}-{id}`,
     tag: "form",
-    classes: [MODULE_ID, `${MODULE_ID}-dialog`],
+    classes: ["domla", MODULE_ID, `${MODULE_ID}-dialog`],
     window: {
       title: `${I18N_PREFIX}.Dialog.title`,
       icon: "fa-solid fa-hand-sparkles",

@@ -1,0 +1,66 @@
+/*
+ * Shared look of the Domla modules, the same file in every module. It only touches windows with the
+ * class "domla". Module styles use the variables; colours per theme are set here and nowhere else.
+ */
+@font-face { font-family: "Domla Cinzel"; font-weight: 600; font-display: swap; src: url("../assets/fonts/cinzel-600.woff2") format("woff2"); }
+@font-face { font-family: "Domla Cinzel"; font-weight: 700; font-display: swap; src: url("../assets/fonts/cinzel-700.woff2") format("woff2"); }
+
+.domla {
+  --domla-font: "Domla Cinzel", "Modesto Condensed", serif;
+  --domla-accent: #875023;
+  --domla-accent-strong: #6b3d18;
+  --domla-on-accent: #f5f0e8;
+  --domla-heading: #4a260d;
+  --domla-line: #87502355;
+  --domla-surface: #fffaf0b0;
+  --domla-ground: #e6e2d6;
+  --domla-head: linear-gradient(#6b3d18, #4a260d);
+  --domla-tab: #875023;
+  --domla-tab-line: #6b3d18;
+  --domla-on-tab: #f5f0e8;
+  --domla-warn: #9a3412;
+}
+/* A window may carry its own theme inside a page with the other one. */
+.theme-dark .domla:not(.theme-light), .domla.theme-dark {
+  --domla-accent: #f59e0b;
+  --domla-accent-strong: #fbbf4a;
+  --domla-on-accent: #2f1708;
+  --domla-heading: #f4ddb7;
+  --domla-line: #f4ddb740;
+  --domla-surface: #2f170880;
+  --domla-ground: #17110d;
+  --domla-head: linear-gradient(#3f1d0a, #1c1917);
+  --domla-tab: #3f1d0a;
+  --domla-tab-line: #f59e0b;
+  --domla-on-tab: #fbbf4a;
+  --domla-warn: #f59e0b;
+}
+
+/* Window frame. The light theme keeps Foundry's parchment. */
+.theme-dark .domla.application:not(.theme-light), .domla.application.theme-dark,
+.theme-dark .domla.application:not(.theme-light) .window-content, .domla.application.theme-dark .window-content { background: var(--domla-ground); }
+.domla.application .window-header { background: var(--domla-head); color: #f5f0e8; border-bottom: 1px solid #a06535; }
+.domla.application .window-header .window-title { font-family: var(--domla-font), serif; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.02em; color: #f5f0e8; }
+.domla.application .window-header :is(.header-control, .window-icon) { color: #f4ddb7; }
+.domla.application .window-content, .domla.application .window-content * { scrollbar-color: var(--domla-accent) transparent; }
+
+/* Headings and groups. */
+.domla.application .window-content :is(h2, h3, h4, legend) { font-family: var(--domla-font), serif; font-weight: 700; color: var(--domla-heading); text-shadow: none; }
+.domla.application .window-content h3 { font-size: 1.25rem; border: none; }
+.domla.application .window-content h4 { font-size: 1.05rem; line-height: 1.2; }
+.domla.application .window-content legend { font-size: 1.05rem; padding: 0 0.5rem; }
+.domla.application .window-content fieldset { border: 1px solid var(--domla-line); border-radius: 6px; background: var(--domla-surface); }
+
+/* Tabs: a row of buttons; "domla-subtabs" is the quieter second row below it. */
+.domla.application .window-content .domla-tabs button { font-family: var(--domla-font), serif; font-weight: 600; }
+.domla.application .window-content .domla-tabs button.active { background: var(--domla-tab); border-color: var(--domla-tab-line); color: var(--domla-on-tab); box-shadow: none; outline: none; }
+.domla.application .window-content .domla-tabs button.active i { color: inherit; }
+.domla.application .window-content .domla-subtabs button { background: none; border-color: transparent; border-radius: 0; }
+.domla.application .window-content .domla-subtabs button.active { background: none; border: 0 solid var(--domla-accent); border-bottom-width: 2px; color: var(--domla-accent); }
+.domla.application .window-content :is(.domla-tabs, .domla-subtabs) button:focus-visible { outline: 2px solid var(--domla-accent); outline-offset: 1px; }
+
+/* The one important button of a card or form. */
+.domla.application .window-content button.domla-primary:not(:disabled) { background: var(--domla-accent); border-color: var(--domla-accent-strong); color: var(--domla-on-accent); }
+
+.domla .domla-credit { margin-top: auto; padding-top: 0.5rem; text-align: center; font-size: 0.8rem; opacity: 0.85; }
+.domla .domla-credit a { color: var(--domla-accent); }
