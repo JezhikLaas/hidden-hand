@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0 – 2026-11-18
+- Call of Cthulhu 7th edition (system `CoC7`): tens dice are labelled and show their value (00 to 90); the
+  dialog previews the percentile result, for bonus and penalty dice both readings.
+
 ## 0.1.0 – 2026-11-18
 
 - **Hidden hand**: GM-only toggle in the token controls. While on, every roll waits for the GM, who sees the

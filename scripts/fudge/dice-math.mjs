@@ -142,6 +142,36 @@ export class DiceMath {
   }
 
   /**
+   * What a Call of Cthulhu tens die shows: face 10 is "00", face 4 is "40".
+   * @param {number} face
+   * @returns {string}
+   */
+  static tensText(face) {
+    return `${face % 10}0`;
+  }
+
+  /**
+   * The percentile result of a Call of Cthulhu check: one unit die and one or more tens dice. With extra
+   * tens dice the formula does not say whether they are bonus or penalty dice, so both readings are given:
+   * `low` (bonus: best tens die) and `high` (penalty: worst tens die). "00" + "0" counts as 100.
+   * @param {FudgeRequest} request
+   * @param {number[][]} values
+   * @returns {{low: number, high: number}|null}  Null if the request is not such a check.
+   */
+  static percentile(request, values) {
+    const tens = [];
+    const units = [];
+    request.terms.forEach((term, i) => {
+      const faces = values[i] ?? term.natural;
+      if ( term.kind === "tens" ) tens.push(...faces);
+      else units.push(...faces.map(face => ({ face, faces: term.faces })));
+    });
+    if ( !tens.length || (units.length !== 1) || (units[0].faces !== 10) ) return null;
+    const results = tens.map(face => (((face % 10) * 10) + (units[0].face % 10)) || 100);
+    return { low: Math.min(...results), high: Math.max(...results) };
+  }
+
+  /**
    * Daggerheart duality outcome: equal Hope and Fear dice are a critical success, otherwise the higher
    * die decides. Null if the roll has no Hope and Fear die.
    * @param {FudgeRequest} request

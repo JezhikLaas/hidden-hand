@@ -47,6 +47,9 @@ Requirements (agreed with the maintainer, Nov 2026):
 - Daggerheart awareness only via class names (`HopeDie`, `FearDie`, `AdvantageDie`, `DisadvantageDie`,
   `DIE_KINDS`): labels, colors, duality preview and the buttons "With Hope / With Fear / Critical"
   (`DiceMath.forceDuality`, minimal change). No import from the system.
+- Call of Cthulhu (`CoC7`): checks are `1dt+1d10` plus `+N dt` for bonus or penalty dice (`dt` = `Die`
+  subclass, face 10 = "00"). The direction is not in the formula, so `DiceMath.percentile` returns both.
+  Checked against the CoC7 9.2 sources; **not yet tried in a real world**.
 - **Pure logic is separate** (`fudge/dice-math.mjs`) and unit tested.
 
 ### Do not

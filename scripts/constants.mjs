@@ -53,6 +53,13 @@ export const DIE_KINDS = Object.freeze({
 });
 
 /**
+ * Call of Cthulhu 7e (system `CoC7`): dice terms with these denominations are tens dice (face 10 reads "00",
+ * any other face f reads f0). `t` is the tens die, `o` its Dice So Nice variant. Recognized by denomination,
+ * because the system's built class names may be minified.
+ */
+export const COC7 = Object.freeze({ SYSTEM_ID: "CoC7", TENS_DENOMINATIONS: Object.freeze(["t", "o"]), KIND: "tens" });
+
+/**
  * Term modifiers that do not change which results count towards the total. Only for terms with these
  * modifiers (or none) does the dialog show a total preview. `h`, `f`, `a`, `d` are Daggerheart's marker
  * modifiers on its own die classes.

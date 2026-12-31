@@ -114,6 +114,7 @@ export class FudgeDialog extends HandlebarsApplicationMixin(ApplicationV2) {
       isSelf: request.userId === game.user.id,
       title: request.title,
       formula: request.formula,
+      isPercentile: DiceMath.percentile(request, this.#values) !== null,
       hasDuality: DiceMath.duality(request, this.#values) !== null,
       terms: request.terms.map((term, i) => ({
         index: i,
@@ -126,6 +127,8 @@ export class FudgeDialog extends HandlebarsApplicationMixin(ApplicationV2) {
         dice: term.natural.map((natural, j) => ({
           index: j,
           natural,
+          isTens: term.kind === "tens",
+          tens: DiceMath.tensText(this.#values[i][j]),
           value: this.#values[i][j],
           autofocus: (i === 0) && (j === 0)
         }))
@@ -141,10 +144,18 @@ export class FudgeDialog extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   #preview() {
     const duality = DiceMath.duality(this.#request, this.#values);
-    const total = DiceMath.total(this.#request, this.#values);
+    const percentile = DiceMath.percentile(this.#request, this.#values);
+    const total = percentile ? null : DiceMath.total(this.#request, this.#values);
+    let totalText = total === null ? "–" : String(total);
+    if ( percentile ) {
+      const extra = this.#request.terms.reduce((n, t) => n + (t.kind === "tens" ? t.number : 0), 0) > 1;
+      totalText = extra
+        ? game.i18n.format(`${I18N_PREFIX}.Dialog.bonusPenalty`, { bonus: percentile.low, penalty: percentile.high })
+        : String(percentile.low);
+    }
     return {
       total,
-      totalText: total === null ? "–" : String(total),
+      totalText,
       duality,
       dualityLabel: duality ? game.i18n.localize(`${I18N_PREFIX}.Duality.${duality}`) : "",
       changed: DiceMath.isChanged(this.#request, this.#values)
@@ -207,6 +218,8 @@ export class FudgeDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     for ( const input of this.element.querySelectorAll("input[data-term]") ) {
       const term = this.#request.terms[Number(input.dataset.term)];
       const natural = term.natural[Number(input.dataset.die)];
+      const tens = input.parentElement.querySelector("[data-tens]");
+      if ( tens ) tens.textContent = DiceMath.tensText(this.#values[Number(input.dataset.term)][Number(input.dataset.die)]);
       input.classList.toggle("changed", input.valueAsNumber !== natural);
     }
     this.element.classList.toggle("changed", preview.changed);

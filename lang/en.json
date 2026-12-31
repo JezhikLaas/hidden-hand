@@ -21,13 +21,16 @@
       "min": "All dice to 1",
       "max": "All dice to maximum",
       "total": "Total",
-      "apply": "Apply"
+      "apply": "Apply",
+      "result": "Result",
+      "bonusPenalty": "{bonus} with bonus dice · {penalty} with penalty dice"
     },
     "Kinds": {
       "hope": "Hope",
       "fear": "Fear",
       "advantage": "Advantage",
-      "disadvantage": "Disadvantage"
+      "disadvantage": "Disadvantage",
+      "tens": "Tens die"
     },
     "Duality": {
       "hope": "With Hope",

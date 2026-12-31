@@ -77,6 +77,10 @@
   opacity: 0.6;
 }
 
+.hidden-hand__tens {
+  min-width: 1.5rem;
+}
+
 .hidden-hand__quick {
   display: flex;
   gap: 0.125rem;

@@ -1,8 +1,8 @@
 {
   "id": "hidden-hand",
   "title": "Hidden Hand",
-  "description": "Let the GM secretly decide dice results. One click on a GM-only scene control and every roll (the GM's and, optionally, the players') waits for the GM to confirm or change the dice; another click and everything is normal again. Leaves no trace in chat messages. Daggerheart-aware (Hope, Fear, Advantage dice).",
-  "version": "0.1.0",
+  "description": "Let the GM secretly decide dice results. One click on a GM-only scene control and every roll (the GM's and, optionally, the players') waits for the GM to confirm or change the dice; another click and everything is normal again. Leaves no trace in chat messages. Daggerheart-aware (Hope, Fear, Advantage dice) and Call of Cthulhu-aware (tens dice).",
+  "version": "1.0.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.370",

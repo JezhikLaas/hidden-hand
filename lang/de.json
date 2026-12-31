@@ -21,13 +21,16 @@
       "min": "Alle Würfel auf 1",
       "max": "Alle Würfel auf Maximum",
       "total": "Summe",
-      "apply": "Übernehmen"
+      "apply": "Übernehmen",
+      "result": "Ergebnis",
+      "bonusPenalty": "{bonus} mit Bonuswürfel · {penalty} mit Strafwürfel"
     },
     "Kinds": {
       "hope": "Hoffnung",
       "fear": "Furcht",
       "advantage": "Vorteil",
-      "disadvantage": "Nachteil"
+      "disadvantage": "Nachteil",
+      "tens": "Zehnerwürfel"
     },
     "Duality": {
       "hope": "Mit Hoffnung",

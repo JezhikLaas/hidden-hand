@@ -10,6 +10,9 @@ Another click and everything rolls normally again. The chat message looks exactl
 
 > **Status:** 0.1. Requires Foundry VTT v14. System-agnostic, with extra support for Daggerheart.
 
+Call of Cthulhu 7th edition is supported: the dialog shows what the tens dice read (face 10 = "00") and the
+resulting percentile value.
+
 ## Installation
 
 In Foundry's setup screen: **Add-on Modules → Install Module**, paste the manifest URL

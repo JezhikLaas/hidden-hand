@@ -18,6 +18,7 @@
         <input type="number" min="1" max="{{../faces}}" step="1" value="{{value}}" required
                data-term="{{../index}}" data-die="{{index}}" {{#if autofocus}}autofocus{{/if}}
                aria-label="{{../label}} {{index}}">
+        {{#if isTens}}<strong class="hidden-hand__tens" data-tens>{{tens}}</strong>{{/if}}
         <span class="hidden-hand__natural" data-tooltip="HIDDEN_HAND.Dialog.natural">{{natural}}</span>
       </label>
       {{/each}}
@@ -36,7 +37,7 @@
   {{/each}}
 
   <div class="hidden-hand__preview">
-    <span>{{localize "HIDDEN_HAND.Dialog.total"}}: <strong data-preview="total">{{preview.totalText}}</strong></span>
+    <span>{{#if isPercentile}}{{localize "HIDDEN_HAND.Dialog.result"}}{{else}}{{localize "HIDDEN_HAND.Dialog.total"}}{{/if}}: <strong data-preview="total">{{preview.totalText}}</strong></span>
     {{#if hasDuality}}
     <strong class="hidden-hand__duality" data-preview="duality" data-outcome="{{preview.duality}}">{{preview.dualityLabel}}</strong>
     {{/if}}

@@ -133,3 +133,30 @@ describe("DiceMath.forceDuality", () => {
     assert.deepEqual(values, [[7], [4], [3]]);
   });
 });
+
+describe("DiceMath.percentile", () => {
+  const request = (tens, unit) => ({ terms: [
+    { kind: "tens", faces: 10, number: 1, natural: [tens[0]] },
+    { kind: null, faces: 10, number: 1, natural: [unit] },
+    ...tens.slice(1).map(face => ({ kind: "tens", faces: 10, number: 1, natural: [face] }))
+  ] });
+  const of = r => DiceMath.percentile(r, DiceMath.natural(r));
+
+  it("reads 10 as zero and 00 + 0 as 100", () => {
+    assert.deepEqual(of(request([4], 7)), { low: 47, high: 47 });
+    assert.deepEqual(of(request([10], 10)), { low: 100, high: 100 });
+    assert.deepEqual(of(request([10], 5)), { low: 5, high: 5 });
+  });
+
+  it("gives best and worst tens die", () => {
+    assert.deepEqual(of(request([4, 10], 10)), { low: 40, high: 100 });
+  });
+
+  it("is null for other rolls", () => {
+    assert.equal(DiceMath.percentile(dualityRequest(), [[1], [2], [3]]), null);
+  });
+
+  it("shows tens faces as the die does", () => {
+    assert.deepEqual([DiceMath.tensText(10), DiceMath.tensText(4)], ["00", "40"]);
+  });
+});

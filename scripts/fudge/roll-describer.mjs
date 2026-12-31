@@ -3,7 +3,7 @@
  * request that is sent to the GM.
  * @module fudge/roll-describer
  */
-import { DIE_KINDS } from "../constants.mjs";
+import { COC7, DIE_KINDS } from "../constants.mjs";
 import { DiceMath } from "./dice-math.mjs";
 
 export class RollDescriber {
@@ -40,13 +40,14 @@ export class RollDescriber {
   }
 
   /**
-   * Special kind of a die (Daggerheart Hope/Fear/Advantage/Disadvantage), by class name along the
-   * prototype chain.
+   * Special kind of a die (Daggerheart Hope/Fear/Advantage/Disadvantage, by class name along the
+   * prototype chain; Call of Cthulhu tens dice, by denomination).
    * @param {foundry.dice.terms.Die} term
    * @returns {string|null}
    */
   static kindOf(term) {
     let cls = term.constructor;
+    if ( (game.system?.id === COC7.SYSTEM_ID) && COC7.TENS_DENOMINATIONS.includes(cls.DENOMINATION) ) return COC7.KIND;
     while ( cls && (cls !== foundry.dice.terms.Die) ) {
       if ( Object.hasOwn(DIE_KINDS, cls.name) ) return DIE_KINDS[cls.name];
       cls = Object.getPrototypeOf(cls);
